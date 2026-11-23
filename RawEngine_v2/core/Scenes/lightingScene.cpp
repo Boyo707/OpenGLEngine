@@ -38,7 +38,7 @@ namespace scenes {
         viewMatrix = glm::lookAt(sceneCamera.transform.GetPosition(), sceneCamera.GetTargetPosition(), sceneCamera.transform.GetUp());
         projectionMatrix = glm::perspective(glm::radians(sceneCamera.GetCameraFOV()), static_cast<float>(1400) / static_cast<float>(1000), 0.1f, 100.0f);
 
-        object2.transform.RotateAround(glm::vec3(1.0f, 0.0f, 0.0f), 10 * deltaTime);
+        object2.transform.RotateAround(glm::vec3(0.0f, 1.0f, 0.0f), 10 * deltaTime);
     }
 
     void LightingScene::Gui() {

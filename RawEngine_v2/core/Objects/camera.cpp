@@ -11,6 +11,7 @@ namespace object {
         rotateDir = &pRotateDir;
         speed = &pSpeed;
         fov = &pFOV;
+
     }
 
     void Camera::UpdateCamera() {
@@ -18,6 +19,7 @@ namespace object {
         camRot = transform.GetRotation();
         glm::vec3 finalMoveDir = *moveDir * *speed;
         transform.SetRotation(*rotateDir);
+        printf("RotateDirection is: %f, %f, %f \n", rotateDir->x, rotateDir->y, rotateDir->z);
         transform.SetPosition((transform.GetPosition() + transform.GetRight() * finalMoveDir.x + transform.GetUp() * finalMoveDir.y + transform.GetForward() * finalMoveDir.z));
     }
 

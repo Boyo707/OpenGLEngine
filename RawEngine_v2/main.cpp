@@ -139,17 +139,12 @@ void mouse_callback(GLFWwindow* window, double xposIn, double yposIn) {
                 firstMouse = false;
             }
         }
-
-        glm::vec2 mouseOffset;
-
-        mouseOffset.x = centerX - xpos;
-        mouseOffset.y = ypos - centerY;
-
         float sensitivity = 0.1f;
-        mouseOffset.x *= sensitivity;
-        mouseOffset.y *= sensitivity;
+
+        glm::vec2 mouseOffset = glm::vec2(centerY - ypos, xpos - centerX) * sensitivity;
 
         rotateDir += glm::vec3(mouseOffset, 0.0f);
+
 
         glfwSetCursorPos(window,centerX , centerY);
     }

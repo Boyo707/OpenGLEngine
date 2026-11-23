@@ -30,6 +30,7 @@ namespace core {
     }
 
     glm::vec3 Transform::GetRight() const {
+        printf("RightVEc is: %f, %f, %f \n", transformMatrix[0].x, transformMatrix[0].y, transformMatrix[0].z);
         return transformMatrix[0];
     }
 
@@ -76,8 +77,8 @@ namespace core {
         glm::mat4 tempTrans = glm::mat4(1.0f);
         //translate first before rotate.. or else it will rotate around a point that i moved away from.
         tempTrans = glm::translate(tempTrans, position);
-        tempTrans = glm::rotate(tempTrans, glm::radians(rotation.x), glm::vec3(0.0f, 1.0f, 0.0f));
-        tempTrans = glm::rotate(tempTrans, glm::radians(rotation.y), glm::vec3(1.0f, 0.0f, 0.0f));
+        tempTrans = glm::rotate(tempTrans, glm::radians(rotation.y), glm::vec3(0.0f, -1.0f, 0.0f));
+        tempTrans = glm::rotate(tempTrans, glm::radians(rotation.x), glm::vec3(-1.0f, 0.0f, 0.0f));
         tempTrans = glm::rotate(tempTrans, glm::radians(rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
         tempTrans = glm::scale(tempTrans, scale);
 

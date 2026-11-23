@@ -10,4 +10,6 @@ namespace material {
         albedoTexture = new core::Texture("textures/StoneAlbedo.png");
         normalMap = new core::Texture("textures/StoneNormal.png");
     }
+
+    //Ask if i need a delete here.
 }
