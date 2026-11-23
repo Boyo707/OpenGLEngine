@@ -19,10 +19,30 @@ set(IMGUI_SOURCES
         core/texture.h
         core/Transform.h
         core/Transform.cpp
-        core/camera.h
-        core/camera.cpp
-        core/lightObject.h
-        core/lightObject.cpp
+        core/Objects/camera.h
+        core/Objects/camera.cpp
+        core/Objects/lightObject.h
+        core/Objects/lightObject.cpp
+        core/Scenes/scene.h
+        core/Scenes/scene.cpp
+        core/Scenes/lightingScene.h
+        core/Scenes/lightingScene.cpp
+        core/Objects/ModelObject.cpp
+        core/Objects/ModelObject.h
+        core/Objects/object.h
+        core/Objects/object.cpp
+        core/Materials/material.cpp
+        core/Materials/material.h
+        core/Materials/wallMaterial.cpp
+        core/Materials/wallMaterial.h
+        core/PostProcessing/PostProcessItem.cpp
+        core/PostProcessing/PostProcessItem.h
+        core/PostProcessing/PostProcessHandler.cpp
+        core/PostProcessing/PostProcessHandler.h
+        core/PostProcessing/ColorCorrectionBuffer.cpp
+        core/PostProcessing/ColorCorrectionBuffer.h
+        core/PostProcessing/EdgeDetectionBuffer.cpp
+        core/PostProcessing/EdgeDetectionBuffer.h
 )
 
 add_executable(RawEngine main.cpp
