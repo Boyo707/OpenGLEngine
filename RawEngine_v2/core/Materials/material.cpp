@@ -16,6 +16,17 @@ namespace material {
         normalMap = nullptr;
     }
 
+    Material::Material(std::string pName, core::Texture& pAlbedoTexture, core::Texture& pNormalMap){
+        name = pName;
+        albedo = glm::vec4(1.0f, 1.0f, 1.0f, 1.0f);
+        specularColor = glm::vec3(1.0f, 1.0f, 1.0f);
+        specularIntensity = 1.0f;
+        specularPower = 3.0f;
+
+        albedoTexture = &pAlbedoTexture;
+        normalMap = &pNormalMap;
+    }
+
     void Material::Gui() {
         ImGui::PushID(this);
         std::string guiName = name + " Settings";
@@ -27,10 +38,5 @@ namespace material {
             ImGui::TreePop();
         }
         ImGui::PopID();
-    }
-
-    void Material::Delete() {
-        delete albedoTexture;
-        delete normalMap;
     }
 }

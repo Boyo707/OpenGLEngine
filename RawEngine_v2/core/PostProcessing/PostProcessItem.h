@@ -13,6 +13,7 @@ namespace PostProcessing {
     public:
         std::string name;
         unsigned int frameBuffer;
+        PostProcessItem();
         PostProcessItem(const int width, const int height);
         void InitBuffer();
         virtual void RunProgram();

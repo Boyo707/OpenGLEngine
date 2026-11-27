@@ -17,12 +17,10 @@ namespace object {
 
     public:
         ModelObject();
-        ModelObject(const unsigned int& lightProgram, const std::string& objectName);
         ModelObject(const unsigned int& lightProgram, const std::string& objectName, core::Model& pModel);
         ModelObject(const unsigned int& lightProgram, const std::string& objectName, core::Model& pModel, material::Material& pMaterial);
         void Update(const glm::mat4& view, const glm::mat4& projection, Camera camera) override;
         void Gui() override;
-        void Delete() override;
 
     private:
         unsigned int shaderProgram;
@@ -37,7 +35,7 @@ namespace object {
         GLint specularIntensityUniform;
         GLint specularPowerUniform;
 
-        core::Model* model;
-        material::Material* meshMaterial;
+        core::Model model;
+        material::Material meshMaterial;
     };
 }

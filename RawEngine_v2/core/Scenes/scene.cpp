@@ -15,6 +15,9 @@ namespace scenes {
         if (!hasStarted) { Start(); }
         sceneCamera.UpdateCamera();
 
+        for (int i = 0; i < lightObjects.size(); ++i) {
+            lightObjects[i]->Update(viewMatrix, projectionMatrix, sceneCamera);
+        }
         for (int i = 0; i < sceneObjects.size(); ++i) {
             sceneObjects[i]->Update(viewMatrix, projectionMatrix, sceneCamera);
         }
