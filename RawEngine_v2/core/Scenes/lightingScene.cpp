@@ -6,30 +6,36 @@
 
 
 namespace scenes {
-    LightingScene::LightingScene(const std::vector<unsigned int>& pShaders, object::Camera& pCamera) {
+    LightingScene::LightingScene(const std::vector<unsigned int>& pShaders, object::Camera& pCamera, Assets::AssetList& pAssets) {
         shaders = pShaders;
         sceneCamera = pCamera;
+        assets = pAssets;
     }
 
     void LightingScene::Start() {
         Scene::Start();
         core::Mesh quad = core::Mesh::generateQuad();
-        quadModel = new core::Model({quad});
-        wallMaterial = new material::WallMaterial("wallMat");
+
+        wallMaterial = material::Material("wallMat", assets.GetTexture("stoneAlbedo"), assets.GetTexture("stoneNormal"));
 
         lightObject = object::LightObject(shaders[0], shaders[1], "light1");
         lightObject2 = object::LightObject(shaders[0], shaders[1], "light2");
-        object = object::ModelObject(shaders[0], "TestObject");
-        object2 = object::ModelObject(shaders[0], "TestObject2");
-        object3 = object::ModelObject(shaders[0], "TestObject2", *quadModel, *wallMaterial);
+        object = object::ModelObject(shaders[0], "TestObject", assets.GetModel("monkey"));
+        object2 = object::ModelObject(shaders[0], "TestObject2", assets.GetModel("monkey"));
+        object3 = object::ModelObject(shaders[0], "TestObject2", assets.GetModel("quad"), wallMaterial);
 
         object.transform.SetPosition(glm::vec3(-2,0,0));
         object2.transform.SetPosition(glm::vec3(2,0,0));
         object3.transform.SetPosition(glm::vec3(0,0,-5));
         object3.transform.SetScale(glm::vec3(5, 5, 1));
 
-        sceneObjects.push_back(&lightObject);
-        sceneObjects.push_back(&lightObject2);
+        lightObjects.push_back(&lightObject);
+        lightObjects.push_back(&lightObject2);
+
+        for (int i = 0; i < lightObjects.size(); ++i) {
+            lightObjects[i]->CreateUniform(i);
+        }
+
         sceneObjects.push_back(&object);
         sceneObjects.push_back(&object2);
         sceneObjects.push_back(&object3);
@@ -46,6 +52,9 @@ namespace scenes {
     void LightingScene::Gui() {
         ImGui::Begin("Lighting Scene");
         sceneCamera.Gui();
+        for (int i = 0; i < lightObjects.size(); ++i) {
+            lightObjects[i]->Gui();
+        }
         for (int i = 0; i < sceneObjects.size(); ++i) {
             sceneObjects[i]->Gui();
         }
@@ -53,8 +62,5 @@ namespace scenes {
     }
 
     LightingScene::~LightingScene() {
-        for (int i = 0; i < sceneObjects.size(); ++i) {
-            sceneObjects[i]->Delete();
-        }
     }
 }

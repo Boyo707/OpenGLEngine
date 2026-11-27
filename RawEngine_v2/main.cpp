@@ -316,8 +316,20 @@ int main() {
     shaderList.push_back(modelShaderProgram);
     shaderList.push_back(textureShaderProgram);
 
+    core::Model monkey(core::AssimpLoader::loadModel("models/nonormalMonkey.obj"));
+    core::Model quad({core::Mesh::generateQuad()});
+
+    core::Texture stoneAlbedo("textures/StoneAlbedo.png");
+    core::Texture stoneNormal("textures/StoneAlbedo.png");
+
+    Assets::AssetList assets;
+    assets.AddAsset("monkey", monkey);
+    assets.AddAsset("quad", quad);
+    assets.AddAsset("stoneAlbedo", stoneAlbedo);
+    assets.AddAsset("stoneNormal", stoneNormal);
+
     object::Camera camera = object::Camera(moveDir, rotateDir, cameraSpeed, FOV);
-    scenes::LightingScene lightScene = scenes::LightingScene(shaderList, camera);
+    scenes::LightingScene lightScene = scenes::LightingScene(shaderList, camera, assets);
 
     std::vector<unsigned int> ppPrograms;
     ppPrograms.push_back(colorCorrectionBufferProgram);

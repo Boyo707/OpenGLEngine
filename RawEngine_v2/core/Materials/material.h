@@ -19,7 +19,7 @@ namespace material {
         core::Texture* normalMap;
 
         Material();
+        Material(std::string pName, core::Texture& albedoTexture, core::Texture& normalMap);
         virtual void Gui();
-        virtual void Delete();
     };
 }

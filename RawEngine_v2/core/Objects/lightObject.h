@@ -21,12 +21,9 @@ namespace object {
 
         LightObject(const unsigned int& lightProgram,const unsigned int& modelProgram, const std::string& name);
         LightObject();
-        ~LightObject();
-
+        void CreateUniform(int index);
         void Update(const glm::mat4& view,const glm::mat4& projection, Camera camera) override;
         void Gui() override;
-        void Delete() override;
-
     private:
         unsigned int modelProgram;
         unsigned int lightProgram;
@@ -39,7 +36,12 @@ namespace object {
         GLint cameraPosUniform;
         GLint ambientIntensityUniform;
         GLint attenuationUniform;
-        core::Model* quadModel;
+
+        GLint lcolor;
+        GLint lposition;
+        GLint lambientIntensity;
+        GLint lquadraticAttenuation;
+        core::Model quadModel;
 
     };
 }

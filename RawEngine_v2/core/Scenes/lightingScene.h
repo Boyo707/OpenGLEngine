@@ -14,13 +14,13 @@
 
 #include <unordered_map>
 
-#include "../Materials/wallMaterial.h"
+#include "../AssetList.h"
 
 namespace scenes {
 
     class LightingScene : public Scene {
     public:
-        LightingScene(const std::vector<unsigned int>& shaders, object::Camera& camera);
+        LightingScene(const std::vector<unsigned int>& pShaders, object::Camera& pCamera, Assets::AssetList& pAssets);
         ~LightingScene();
 
         void Update(float deltaTime) override;
@@ -34,7 +34,7 @@ namespace scenes {
         object::LightObject lightObject;
         object::LightObject lightObject2;
 
-        core::Model* quadModel;
-        material::WallMaterial* wallMaterial;
+        Assets::AssetList assets;
+        material::Material wallMaterial;
     };
 }
