@@ -13,18 +13,18 @@ namespace PostProcessing {
         height = pHeight;
         //the order needs to be the same as the list
         colorCorrection = new ColorCorrectionBuffer(width, height, shaders[0]);
-        edgeDetection = new EdgeDetectionBuffer(width, height, shaders[1]);
+        //edgeDetection = new EdgeDetectionBuffer(width, height, shaders[1]);
 
         glGenRenderbuffers(1, &rbo);
         glBindRenderbuffer(GL_RENDERBUFFER, rbo);
         glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height);
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-            printf("uh oh");
+            printf("RBO in postProcessHandler failed");
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         //the order needs to be the same as the initialization
-        postProcessItems.push_back(edgeDetection);
+        //postProcessItems.push_back(edgeDetection);
         postProcessItems.push_back(colorCorrection);
 
         core::Mesh quad = core::Mesh::generateQuad();
@@ -64,7 +64,7 @@ namespace PostProcessing {
     PostProcessHandler::~PostProcessHandler() {
         glDeleteRenderbuffers(1, &rbo);
         for (int i = 0; i < postProcessItems.size(); i++) {
-            glDeleteFramebuffers(1, &postProcessItems[i]->frameBuffer);
+            postProcessItems[i]->Delete();
             delete postProcessItems[i];
         }
         delete quadModel;

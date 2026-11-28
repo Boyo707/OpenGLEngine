@@ -21,7 +21,6 @@ namespace object {
         ModelObject(const unsigned int& lightProgram, const std::string& objectName, core::Model& pModel, material::Material& pMaterial);
         void Update(const glm::mat4& view, const glm::mat4& projection, Camera camera) override;
         void Gui() override;
-
     private:
         unsigned int shaderProgram;
         GLint lightingModelMatrixUniform;

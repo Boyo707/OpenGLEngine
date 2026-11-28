@@ -15,17 +15,18 @@ namespace scenes {
 
     public:
         Scene();
-        std::string name;
-        object::Camera sceneCamera;
-        std::vector<object::Object*> sceneObjects;
-        std::vector<object::LightObject*> lightObjects;
-        glm::mat4 viewMatrix;
-        glm::mat4 projectionMatrix;
-        glm::vec2 viewportSize;
-        bool hasStarted = false;
-
-        virtual void Start();
         virtual void Update(float deltaTime);
         virtual void Gui();
+    private:
+        bool hasStarted = false;
+    protected:
+        std::string name;
+        object::Camera sceneCamera;
+        glm::mat4 viewMatrix;
+        glm::mat4 projectionMatrix;
+        std::vector<object::Object*> sceneObjects;
+        std::vector<object::LightObject*> lightObjects;
+
+        virtual void Start();
     };
 }

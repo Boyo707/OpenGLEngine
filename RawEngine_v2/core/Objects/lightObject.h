@@ -15,16 +15,15 @@ namespace object {
 
     class LightObject : public Object{
     public:
-        glm::vec3 lightColor;
-        float ambientIntensity;
-        float quadraticAttenuation;
-
         LightObject(const unsigned int& lightProgram,const unsigned int& modelProgram, const std::string& name);
         LightObject();
         void CreateUniform(int index);
         void Update(const glm::mat4& view,const glm::mat4& projection, Camera camera) override;
         void Gui() override;
     private:
+        glm::vec3 lightColor;
+        float ambientIntensity;
+        float quadraticAttenuation;
         unsigned int modelProgram;
         unsigned int lightProgram;
         GLint mvpMatrixUniform;

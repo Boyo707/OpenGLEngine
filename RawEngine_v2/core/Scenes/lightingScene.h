@@ -20,20 +20,18 @@ namespace scenes {
 
     class LightingScene : public Scene {
     public:
-        LightingScene(const std::vector<unsigned int>& pShaders, object::Camera& pCamera, Assets::AssetList& pAssets);
         ~LightingScene();
-
+        LightingScene(const std::vector<unsigned int>& pShaders, object::Camera& pCamera, Assets::AssetList& pAssets);
         void Update(float deltaTime) override;
-        void Start() override;
         void Gui() override;
-
+    private:
+        void Start() override;
         std::vector<unsigned int> shaders;
         object::ModelObject object;
         object::ModelObject object2;
         object::ModelObject object3;
         object::LightObject lightObject;
         object::LightObject lightObject2;
-
         Assets::AssetList assets;
         material::Material wallMaterial;
     };

@@ -14,12 +14,10 @@ namespace object {
         glm::vec3* rotateDir;
         float* speed;
         float* fov;
-
         glm::vec3 camPos;
         glm::vec3 camRot;
     public:
         core::Transform transform;
-
         float GetCameraFOV() const;
         glm::vec3 GetTargetPosition() const;
 

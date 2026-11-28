@@ -11,14 +11,16 @@
 namespace PostProcessing {
     class PostProcessItem {
     public:
-        std::string name;
-        unsigned int frameBuffer;
         PostProcessItem();
         PostProcessItem(const int width, const int height);
         void InitBuffer();
         virtual void RunProgram();
+        std::string GetName() const;
+        virtual void Delete();
         virtual void Gui();
     protected:
+        std::string name;
+        unsigned int frameBuffer;
         unsigned int frameBufferTexture;
         unsigned int rbo;
         unsigned int bufferProgram;

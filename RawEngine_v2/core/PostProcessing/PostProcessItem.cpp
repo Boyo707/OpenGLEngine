@@ -28,5 +28,13 @@ namespace PostProcessing {
         printf("NoProgram is assigned to %s\n", name.c_str());
     }
 
+    std::string PostProcessItem::GetName() const {
+        return name;
+    }
+
+    void PostProcessItem::Delete() {
+        glDeleteFramebuffers(1, &frameBuffer);
+    }
+
     void PostProcessItem::Gui() {}
 }

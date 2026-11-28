@@ -3,7 +3,6 @@ out vec4 FragColor;
 
 struct PointLight {
     vec3 color;
-    vec3 position;
     float ambientIntensity;
     float quadraticAttenuation;
 };
@@ -14,7 +13,8 @@ in vec2 uv;
 in mat3 TBN;
 
 in vec3 cameraPosition;
-in vec3 lightPosition;
+in vec3 myLightPos[4];
+
 
 uniform vec3 objectColor;
 
@@ -52,7 +52,7 @@ void main()
     vec3 result = vec3(0,0,0);
 
     for(int i = 0; i < MAXLIGHTS; i++){
-        vec3 lightDir = pointLights[i].position - fPos;
+        vec3 lightDir = myLightPos[i] - fPos;
         vec3 cameraDir = normalize(cameraPosition - fPos);
 
         vec3 newLight = vec3(1,1,1) * 0.01 + pointLights[i].color;
@@ -70,5 +70,6 @@ void main()
 
         result += (ambient + (diffuse + specular) * attenuation)* newObjColor;
     }
+
     FragColor = vec4(result, 1);
 }

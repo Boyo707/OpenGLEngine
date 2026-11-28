@@ -57,24 +57,24 @@ namespace object {
         glUseProgram(shaderProgram);
         glUniformMatrix4fv(lightingMvpMatrixUniform, 1, GL_FALSE, glm::value_ptr(projection * view * model.getModelMatrix()));
         glUniformMatrix4fv(lightingModelMatrixUniform, 1, GL_FALSE, glm::value_ptr(model.getModelMatrix()));
-        glUniform3f(albedoColorUniform,  meshMaterial.albedo.x,  meshMaterial.albedo.y,  meshMaterial.albedo.z);
-        glUniform3f(specularColorUniform,  meshMaterial.specularColor.x, meshMaterial.specularColor.y, meshMaterial.specularColor.z);
-        glUniform1f(specularIntensityUniform,  meshMaterial.specularIntensity);
-        glUniform1f(specularPowerUniform, meshMaterial.specularPower);
+        glUniform3f(albedoColorUniform,  meshMaterial.GetAlbedo().x,  meshMaterial.GetAlbedo().y,  meshMaterial.GetAlbedo().z);
+        glUniform3f(specularColorUniform,  meshMaterial.GetSpecularColor().x, meshMaterial.GetSpecularColor().y, meshMaterial.GetSpecularColor().z);
+        glUniform1f(specularIntensityUniform,  meshMaterial.GetSpecularIntensity());
+        glUniform1f(specularPowerUniform, meshMaterial.GetSpecularPower());
 
-        bool hasAlbedo = meshMaterial.albedoTexture != nullptr;
-        bool hasNormal = meshMaterial.normalMap != nullptr;
+        bool hasAlbedo = meshMaterial.GetAlbedoTexture() != nullptr;
+        bool hasNormal = meshMaterial.GetNormalMap() != nullptr;
         glUniform1i(albedoBool, hasAlbedo);
         glUniform1i(normalBool, hasNormal);
         if(hasAlbedo) {
             glActiveTexture(GL_TEXTURE0);
             glUniform1i(albedoTextureUniform, 0);
-            glBindTexture(GL_TEXTURE_2D, meshMaterial.albedoTexture->getId());
+            glBindTexture(GL_TEXTURE_2D, meshMaterial.GetAlbedoTexture()->getId());
         }
         if (hasNormal) {
             glActiveTexture(GL_TEXTURE1);
             glUniform1i(normalMapUniform, 1);
-            glBindTexture(GL_TEXTURE_2D, meshMaterial.normalMap->getId());
+            glBindTexture(GL_TEXTURE_2D, meshMaterial.GetNormalMap()->getId());
         }
         model.render();
         glBindVertexArray(0);

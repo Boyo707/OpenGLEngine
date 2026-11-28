@@ -5,9 +5,7 @@
 #include "AssetList.h"
 
 namespace Assets {
-    AssetList::AssetList() {
-
-    }
+    AssetList::AssetList() {}
     AssetList::AssetList(std::unordered_map<std::string, core::Model> pModels, std::unordered_map<std::string, core::Texture> pTextures) {
 
     }
@@ -25,4 +23,4 @@ namespace Assets {
     void AssetList::AddAsset(std::string pTextureName, core::Texture& pTexture) {
         textures.insert({pTextureName, pTexture});
     }
-} // Assets
+}

@@ -5,15 +5,9 @@
 
 namespace core {
     class Transform {
-    private:
-        glm::vec3 position;
-        glm::vec3 rotation;
-        glm::vec3 scale;
-        glm::mat4 transformMatrix;
-
-        void ApplyChanges();
     public:
-
+        Transform();
+        ~Transform();
         glm::mat4 GetTransMatrix() const;
         glm::vec3 GetPosition() const;
         glm::vec3 GetRotation() const;
@@ -28,11 +22,13 @@ namespace core {
         void RotateAround(glm::vec3 axis, float radians);
         void SetScale(glm::vec3 scale);
         void SetAll(glm::vec3 position, glm::vec3 rotation, glm::vec3 scale);
+    private:
+        glm::vec3 position;
+        glm::vec3 rotation;
+        glm::vec3 scale;
+        glm::mat4 transformMatrix;
 
-        void Update();
-        Transform();
-        ~Transform();
-        //Transform* operator;
+        void ApplyChanges();
     };
 }
 

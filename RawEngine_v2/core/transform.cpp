@@ -30,7 +30,6 @@ namespace core {
     }
 
     glm::vec3 Transform::GetRight() const {
-        printf("RightVEc is: %f, %f, %f \n", transformMatrix[0].x, transformMatrix[0].y, transformMatrix[0].z);
         return transformMatrix[0];
     }
 
@@ -85,13 +84,7 @@ namespace core {
         transformMatrix = tempTrans;
     }
 
-    void Transform::Update() {
-        ApplyChanges();
-    }
-
-    Transform::~Transform() {
-
-    }
+    Transform::~Transform() {}
     /*Transform* operator=(const Transform& other) {
         this->forward = other.GetForward();
         this->up = other.GetUp();

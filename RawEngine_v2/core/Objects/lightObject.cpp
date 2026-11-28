@@ -38,7 +38,9 @@ namespace object {
     void LightObject::CreateUniform(int index) {
         std::string uniformPath = ("pointLights[" + std::to_string(index) + "]").c_str();
         lcolor = glGetUniformLocation(lightProgram, (uniformPath + ".color").c_str());
-        lposition = glGetUniformLocation(lightProgram, (uniformPath +".position").c_str());
+        //lposition = glGetUniformLocation(lightProgram, (uniformPath +".position").c_str());
+        lposition = glGetUniformLocation(lightProgram, ("lightPositions[" + std::to_string(index) + "]").c_str());
+
         lambientIntensity = glGetUniformLocation(lightProgram, (uniformPath + ".ambientIntensity").c_str());
         lquadraticAttenuation = glGetUniformLocation(lightProgram, (uniformPath + ".quadraticAttenuation").c_str());
     }

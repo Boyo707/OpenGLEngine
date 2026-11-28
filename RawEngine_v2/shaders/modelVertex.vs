@@ -9,6 +9,7 @@ uniform mat4 mvpMatrix;
 uniform mat4 modelMatrix;
 uniform vec3 cameraPos;
 uniform vec3 lightPos;
+uniform vec3 lightPositions[4];
 uniform bool hasNormalMap;
 
 out vec3 fPos;
@@ -16,11 +17,9 @@ out vec3 fNor;
 out vec2 uv;
 out vec3 cameraPosition;
 out vec3 lightPosition;
+out vec3 myLightPos[4];
 
 void main() {
-  cameraPosition = cameraPos;
-  lightPosition = lightPos;
-
   vec4 worldSpacePos = modelMatrix * vec4(aPos, 1);
   fPos = vec3(worldSpacePos.x, worldSpacePos.y, worldSpacePos.z);
 
@@ -31,10 +30,17 @@ void main() {
   vec3 worldBitangent = normalize(vec3(modelMatrix * vec4(aBitangent, 0)));
   mat3 TBN = transpose(mat3(worldTangent, worldBitangent, fNor));
 
+  cameraPosition = cameraPos;
+
+  for(int i = 0; i < 4; i++){
+    myLightPos[i] = lightPositions[i];
+    if(hasNormalMap){
+        myLightPos[i] = TBN * lightPositions[i];
+    }
+  }
   if(hasNormalMap){
-    cameraPosition = TBN * cameraPosition;
-    lightPosition = TBN * lightPosition;
-    fPos = TBN * fPos;
+      cameraPosition = TBN * cameraPosition;
+      fPos = TBN * fPos;
   }
 
   uv = aUv;
