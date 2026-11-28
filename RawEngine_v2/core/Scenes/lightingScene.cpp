@@ -19,7 +19,7 @@ namespace scenes {
         wallMaterial = material::Material("wallMat", assets.GetTexture("stoneAlbedo"), assets.GetTexture("stoneNormal"));
 
         lightObject = object::LightObject(shaders[0], shaders[1], "light1");
-        //lightObject2 = object::LightObject(shaders[0], shaders[1], "light2");
+        lightObject2 = object::LightObject(shaders[0], shaders[1], "light2");
         object = object::ModelObject(shaders[0], "TestObject", assets.GetModel("monkey"));
         object2 = object::ModelObject(shaders[0], "TestObject2", assets.GetModel("monkey"));
         object3 = object::ModelObject(shaders[0], "Wall", assets.GetModel("quad"), wallMaterial);
@@ -30,7 +30,7 @@ namespace scenes {
         object3.transform.SetScale(glm::vec3(5, 5, 1));
 
         lightObjects.push_back(&lightObject);
-        //lightObjects.push_back(&lightObject2);
+        lightObjects.push_back(&lightObject2);
 
         for (int i = 0; i < lightObjects.size(); ++i) {
             lightObjects[i]->CreateUniform(i);

@@ -315,7 +315,7 @@ int main() {
     core::Model quad({core::Mesh::generateQuad()});
 
     core::Texture stoneAlbedo("textures/StoneAlbedo.png");
-    core::Texture stoneNormal("textures/StoneAlbedo.png");
+    core::Texture stoneNormal("textures/StoneNormal.png");
 
     Assets::AssetList assets;
     assets.AddAsset("monkey", monkey);
