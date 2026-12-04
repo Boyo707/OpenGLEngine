@@ -14,7 +14,7 @@ namespace PostProcessing {
     public:
         PostProcessHandler(core::Model& pQuadModel);
         //PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, const int pWidth, const int pHeight);
-        PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, std::vector<PostProcessItem*>& pPostProcessItems, core::Model& pQuadModel, const int pWidth, const int pHeight);
+        PostProcessHandler(std::vector<PostProcessItem*>& pPostProcessItems, core::Model& pQuadModel, const int pWidth, const int pHeight);
         ~PostProcessHandler();
         void FirstInitialization();
         void ProcessItems();

@@ -9,13 +9,9 @@ namespace PostProcessing {
 
     PostProcessHandler::PostProcessHandler(core::Model& pQuadModel) : quadModel(pQuadModel){}
 
-    PostProcessHandler::PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, std::vector<PostProcessItem*>& pPostProcessItems, core::Model& pQuadModel, const int pWidth, const int pHeight) : quadModel(pQuadModel) {
-        shaders = pPostProcessPrograms;
+    PostProcessHandler::PostProcessHandler(std::vector<PostProcessItem*>& pPostProcessItems, core::Model& pQuadModel, const int pWidth, const int pHeight) : quadModel(pQuadModel) {
         width = pWidth;
         height = pHeight;
-        //the order needs to be the same as the list
-        //colorCorrection = new ColorCorrectionBuffer(width, height, shaders[0]);
-        //edgeDetection = new EdgeDetectionBuffer(width, height, shaders[1]);
 
         glGenRenderbuffers(1, &rbo);
         glBindRenderbuffer(GL_RENDERBUFFER, rbo);
@@ -25,10 +21,7 @@ namespace PostProcessing {
             printf("RBO in postProcessHandler failed");
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-        //the order needs to be the same as the initialization
-        //postProcessItems.push_back(edgeDetection);
         postProcessItems = pPostProcessItems;
-        //postProcessItems.push_back(colorCorrection);
     }
 
     void PostProcessHandler::FirstInitialization() {

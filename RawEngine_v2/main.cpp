@@ -8,7 +8,7 @@
 #include <sstream>
 #include <algorithm>
 #include <iostream>
-#include <unordered_map>
+#include <queue>
 
 #include "core/mesh.h"
 #include "core/assimpLoader.h"
@@ -322,19 +322,17 @@ int main() {
     object::Camera camera = object::Camera(moveDir, rotateDir, cameraSpeed, FOV);
     scenes::LightingScene lightScene = scenes::LightingScene(shaderList, camera, assets);
 
-
-    std::vector<unsigned int> ppPrograms;
-    ppPrograms.push_back(colorCorrectionBufferProgram);
-    ppPrograms.push_back(edgeDetectionBufferProgram);
-
-    PostProcessing::EdgeDetectionBuffer edgeDetection = PostProcessing::EdgeDetectionBuffer(g_width, g_height, edgeDetectionBufferProgram);
-    PostProcessing::ColorCorrectionBuffer colorCorrection = PostProcessing::ColorCorrectionBuffer(g_width, g_height, colorCorrectionBufferProgram);
+    //maybe instead of a vector/list find something thats like a queue. first in first out.
+    //To prevent doing things out of order...
+    //Or Render in reverse? in the for loop that i render??
+    PostProcessing::ColorCorrectionBuffer colorCorrection(g_width, g_height, colorCorrectionBufferProgram);
+    PostProcessing::EdgeDetectionBuffer edgeDetection(g_width, g_height, edgeDetectionBufferProgram);
 
     std::vector<PostProcessing::PostProcessItem*> ppItems;
-    ppItems.push_back(&colorCorrection);
     ppItems.push_back(&edgeDetection);
+    ppItems.push_back(&colorCorrection);
 
-    PostProcessing::PostProcessHandler ppHandler = PostProcessing::PostProcessHandler(ppPrograms, ppItems, quad, g_width, g_height);
+    PostProcessing::PostProcessHandler ppHandler = PostProcessing::PostProcessHandler(ppItems, quad, g_width, g_height);
 
     double currentTime = glfwGetTime();
     double finishFrameTime = 0.0;
