@@ -302,10 +302,6 @@ int main() {
     glDeleteShader(bufferVertexShader);
     glDeleteShader(edgeDetectionShader);
 
-    double currentTime = glfwGetTime();
-    double finishFrameTime = 0.0;
-    float deltaTime = 0.0f;
-
     std::vector<unsigned int> shaderList;
     shaderList.push_back(lightModelShaderProgram);
     shaderList.push_back(modelShaderProgram);
@@ -326,11 +322,23 @@ int main() {
     object::Camera camera = object::Camera(moveDir, rotateDir, cameraSpeed, FOV);
     scenes::LightingScene lightScene = scenes::LightingScene(shaderList, camera, assets);
 
+
     std::vector<unsigned int> ppPrograms;
     ppPrograms.push_back(colorCorrectionBufferProgram);
     ppPrograms.push_back(edgeDetectionBufferProgram);
 
-    PostProcessing::PostProcessHandler ppHandler = PostProcessing::PostProcessHandler(ppPrograms, g_width, g_height);
+    PostProcessing::EdgeDetectionBuffer edgeDetection = PostProcessing::EdgeDetectionBuffer(g_width, g_height, edgeDetectionBufferProgram);
+    PostProcessing::ColorCorrectionBuffer colorCorrection = PostProcessing::ColorCorrectionBuffer(g_width, g_height, colorCorrectionBufferProgram);
+
+    std::vector<PostProcessing::PostProcessItem*> ppItems;
+    ppItems.push_back(&colorCorrection);
+    ppItems.push_back(&edgeDetection);
+
+    PostProcessing::PostProcessHandler ppHandler = PostProcessing::PostProcessHandler(ppPrograms, ppItems, quad, g_width, g_height);
+
+    double currentTime = glfwGetTime();
+    double finishFrameTime = 0.0;
+    float deltaTime = 0.0f;
 
     while (!glfwWindowShouldClose(window)) {
         ImGui_ImplOpenGL3_NewFrame();

@@ -7,12 +7,14 @@
 
 namespace PostProcessing {
 
-    PostProcessHandler::PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, const int pWidth, const int pHeight) {
+    PostProcessHandler::PostProcessHandler(core::Model& pQuadModel) : quadModel(pQuadModel){}
+
+    PostProcessHandler::PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, std::vector<PostProcessItem*>& pPostProcessItems, core::Model& pQuadModel, const int pWidth, const int pHeight) : quadModel(pQuadModel) {
         shaders = pPostProcessPrograms;
         width = pWidth;
         height = pHeight;
         //the order needs to be the same as the list
-        colorCorrection = new ColorCorrectionBuffer(width, height, shaders[0]);
+        //colorCorrection = new ColorCorrectionBuffer(width, height, shaders[0]);
         //edgeDetection = new EdgeDetectionBuffer(width, height, shaders[1]);
 
         glGenRenderbuffers(1, &rbo);
@@ -25,10 +27,8 @@ namespace PostProcessing {
 
         //the order needs to be the same as the initialization
         //postProcessItems.push_back(edgeDetection);
-        postProcessItems.push_back(colorCorrection);
-
-        core::Mesh quad = core::Mesh::generateQuad();
-        quadModel = new core::Model({quad});
+        postProcessItems = pPostProcessItems;
+        //postProcessItems.push_back(colorCorrection);
     }
 
     void PostProcessHandler::FirstInitialization() {
@@ -49,7 +49,7 @@ namespace PostProcessing {
                 glDisable(GL_DEPTH_TEST);
             }
             postProcessItems[i]->RunProgram();
-            quadModel->render();
+            quadModel.render();
         }
     }
 
@@ -63,10 +63,5 @@ namespace PostProcessing {
 
     PostProcessHandler::~PostProcessHandler() {
         glDeleteRenderbuffers(1, &rbo);
-        for (int i = 0; i < postProcessItems.size(); i++) {
-            postProcessItems[i]->Delete();
-            delete postProcessItems[i];
-        }
-        delete quadModel;
     }
 }

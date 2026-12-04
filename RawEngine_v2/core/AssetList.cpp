@@ -13,7 +13,6 @@ namespace Assets {
         return models.at(pModelName);
     }
     core::Texture& AssetList::GetTexture(std::string pTextureName) const{
-        printf("Ive given you %d", models.contains(pTextureName));
         return textures.at(pTextureName);
     }
 

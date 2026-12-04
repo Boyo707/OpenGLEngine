@@ -3,8 +3,6 @@
 //
 #include "lightingScene.h"
 
-
-
 namespace scenes {
     LightingScene::LightingScene(const std::vector<unsigned int>& pShaders, object::Camera& pCamera, Assets::AssetList& pAssets) {
         shaders = pShaders;

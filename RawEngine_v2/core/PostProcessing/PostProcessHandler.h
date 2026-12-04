@@ -12,7 +12,9 @@
 namespace PostProcessing {
     class PostProcessHandler {
     public:
-        PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, const int pWidth, const int pHeight);
+        PostProcessHandler(core::Model& pQuadModel);
+        //PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, const int pWidth, const int pHeight);
+        PostProcessHandler(std::vector<unsigned int> pPostProcessPrograms, std::vector<PostProcessItem*>& pPostProcessItems, core::Model& pQuadModel, const int pWidth, const int pHeight);
         ~PostProcessHandler();
         void FirstInitialization();
         void ProcessItems();
@@ -21,9 +23,7 @@ namespace PostProcessing {
         int width;
         int height;
         unsigned int rbo;
-        ColorCorrectionBuffer* colorCorrection;
-        EdgeDetectionBuffer* edgeDetection;
-        core::Model* quadModel;
+        core::Model quadModel;
         std::vector<unsigned int> shaders;
         std::vector<PostProcessItem*> postProcessItems;
     };
